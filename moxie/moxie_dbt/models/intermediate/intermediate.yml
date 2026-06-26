@@ -1,0 +1,249 @@
+version: 2
+
+models:
+  - name: int_medspa_client_behavior_metrics
+    description: Medspa-level behavior metrics derived from completed appointment activity.
+
+    columns:
+      - name: medspa_id
+        description: Unique medspa identifier.
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_medspas')
+                field: medspa_id
+
+      - name: medspa_tier
+        description: Medspa tier.
+        tests:
+          - not_null
+
+      - name: us_state_code
+        description: Two-letter state code.
+
+      - name: active_marketing_channels_count
+        description: Distinct non-null marketing channels observed for the medspa.
+
+  - name: int_medspa_appointment_window_metrics
+    description: Medspa-level rolling completed appointment counts used for appointment-based KPIs.
+
+    columns:
+      - name: medspa_id
+        description: Unique medspa identifier.
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_medspas')
+                field: medspa_id
+
+      - name: medspa_tier
+        description: Medspa tier.
+        tests:
+          - not_null
+
+      - name: completed_appointments_p3m
+        description: Completed appointments in the last 90 days.
+        tests:
+          - not_null
+
+      - name: completed_appointments_p6m
+        description: Completed appointments in the last 180 days.
+        tests:
+          - not_null
+
+      - name: completed_appointments_p12m
+        description: Completed appointments in the last 365 days.
+        tests:
+          - not_null
+
+  - name: int_medspa_snapshot_metrics
+    description: Medspa-level snapshot and rolling-window metrics derived from revenue, marketing spend, and appointment windows.
+
+    columns:
+      - name: medspa_id
+        description: Unique medspa identifier.
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_medspas')
+                field: medspa_id
+
+      - name: medspa_tier
+        description: Medspa tier.
+        tests:
+          - not_null
+
+      - name: net_revenue_p3m
+        description: Net revenue in the last 3 months.
+
+      - name: net_revenue_p6m
+        description: Net revenue in the last 6 months.
+
+      - name: net_revenue_p12m
+        description: Net revenue in the last 12 months.
+
+      - name: marketing_spend_p3m
+        description: Marketing spend in the last 3 months.
+
+      - name: marketing_spend_p6m
+        description: Marketing spend in the last 6 months.
+
+      - name: marketing_spend_p12m
+        description: Marketing spend in the last 12 months.
+
+      - name: completed_appointments_p3m
+        description: Completed appointments in the last 3 months.
+        tests:
+          - not_null
+
+      - name: completed_appointments_p6m
+        description: Completed appointments in the last 6 months.
+        tests:
+          - not_null
+
+      - name: completed_appointments_p12m
+        description: Completed appointments in the last 12 months.
+        tests:
+          - not_null
+
+  - name: int_medspa_benchmark_actuals
+    description: Benchmark-ready long-format actual metrics for each medspa.
+
+    columns:
+      - name: medspa_id
+        description: Unique medspa identifier.
+        tests:
+          - not_null
+
+      - name: medspa_tier
+        description: Medspa tier.
+        tests:
+          - not_null
+
+      - name: metric_category
+        description: Benchmark metric category.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Patient Retention & LTV
+                  - Operational Ranges
+                  - Patient Acquisition
+
+      - name: metric_name
+        description: Benchmark metric name.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 12-Month Patient Return Rate
+                  - Average Visits per Year
+                  - Rebook at Checkout Rate
+                  - 180-Day Retention Rate
+                  - Active Marketing Channels (count)
+                  - AOV
+                  - Marketing Spend (% of Revenue)
+
+  - name: int_medspa_benchmark_comparison
+    description: Comparison of actual medspa metrics to benchmark thresholds.
+
+    columns:
+      - name: medspa_id
+        description: Unique medspa identifier.
+        tests:
+          - not_null
+
+      - name: medspa_tier
+        description: Medspa tier.
+        tests:
+          - not_null
+
+      - name: metric_category
+        description: Benchmark metric category.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - Patient Retention & LTV
+                  - Operational Ranges
+                  - Patient Acquisition
+
+      - name: metric_name
+        description: Benchmark metric name.
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - 12-Month Patient Return Rate
+                  - Average Visits per Year
+                  - Rebook at Checkout Rate
+                  - 180-Day Retention Rate
+                  - Active Marketing Channels (count)
+                  - AOV
+                  - Marketing Spend (% of Revenue)
+
+  - name: int_medspa_acquisition_metrics
+    description: Medspa-level acquisition volume, conversion, and efficiency metrics derived from medspa snapshot fields.
+
+    columns:
+      - name: medspa_id
+        description: Unique medspa identifier.
+        tests:
+          - not_null
+          - unique
+          - relationships:
+              arguments:
+                to: ref('stg_medspas')
+                field: medspa_id
+
+      - name: us_state_code
+        description: State associated with the medspa.
+
+      - name: leads_p3m
+        description: Leads in the last 3 months.
+        tests:
+          - not_null
+
+      - name: leads_p6m
+        description: Leads in the last 6 months.
+        tests:
+          - not_null
+
+      - name: leads_p12m
+        description: Leads in the last 12 months.
+        tests:
+          - not_null
+
+      - name: new_customers_p3m
+        description: New customers in the last 3 months.
+        tests:
+          - not_null
+
+      - name: new_customers_p6m
+        description: New customers in the last 6 months.
+        tests:
+          - not_null
+
+      - name: new_customers_p12m
+        description: New customers in the last 12 months.
+        tests:
+          - not_null
+
+      - name: marketing_spend_p3m
+        description: Marketing spend in the last 3 months.
+
+      - name: marketing_spend_p6m
+        description: Marketing spend in the last 6 months.
+
+      - name: marketing_spend_p12m
+        description: Marketing spend in the last 12 months.

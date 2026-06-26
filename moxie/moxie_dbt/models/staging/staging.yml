@@ -1,0 +1,55 @@
+version: 2
+
+models:
+  - name: stg_medspas
+    description: Cleaned medspa staging model with one row per medspa.
+    columns:
+      - name: medspa_id
+        description: Unique identifier for a medspa.
+        tests:
+          - not_null
+          - unique
+
+      - name: us_state_code
+        description: Two-letter US state code.
+        tests:
+          - not_null
+
+  - name: stg_appointments
+    description: Cleaned appointment staging model with one row per appointment.
+    columns:
+      - name: appointment_id
+        description: Unique identifier for an appointment.
+        tests:
+          - not_null
+          - unique
+
+      - name: appointment_status
+        description: Standardized appointment status.
+        tests:
+          - not_null
+
+      - name: appointment_date
+        description: Scheduled appointment date.
+        tests:
+          - not_null
+
+      - name: client_id
+        description: Unique identifier for the client.
+        tests:
+          - not_null
+
+  - name: stg_medspa_benchmarks
+    description: Benchmark thresholds by metric and medspa tier.
+    columns:
+      - name: metric_category
+        tests:
+          - not_null
+
+      - name: metric_name
+        tests:
+          - not_null
+
+      - name: medspa_tier
+        tests:
+          - not_null

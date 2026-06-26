@@ -1,0 +1,10 @@
+version: 2
+
+sources:
+  - name: raw
+    database: EXERCISE_DATA_V2
+    schema: ANALYTICS_ENGINEER_CASE
+    tables:
+      - name: APPOINTMENTS
+      - name: MEDSPAS
+      - name: MEDSPA_BENCHMARKS

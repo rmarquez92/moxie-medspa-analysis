@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: mart_medspa_benchmark_scorecard
+    description: Final benchmark scorecard mart with medspa attributes, benchmark thresholds, and variance calculations.
+    columns:
+      - name: medspa_id
+        description: Unique medspa identifier carried from the comparison model and joined to medspa attributes.
+        tests:
+          - not_null
+
+      - name: metric_category
+        description: Benchmark metric category for the scorecard row.
+        tests:
+          - not_null
+
+      - name: metric_name
+        description: Benchmark metric name for the scorecard row.
+        tests:
+          - not_null
+
+      - name: actual_value
+        description: Actual observed metric value for the medspa and metric.
+
+      - name: benchmark_tier_applied
+        description: Benchmark tier selected in the comparison layer and applied in the mart.
+
+      - name: high_performance_threshold
+        description: High-performance benchmark threshold for the metric, when available.
+
+      - name: average_performance_threshold
+        description: Average-performance benchmark threshold for the metric, when available.
+
+      - name: low_performance_threshold
+        description: Low-performance benchmark threshold for the metric, when available.
+
+      - name: variance_to_high_threshold
+        description: Difference between actual value and high-performance threshold.
+
+      - name: variance_to_average_threshold
+        description: Difference between actual value and average-performance threshold.
+
+      - name: variance_to_low_threshold
+        description: Difference between actual value and low-performance threshold.
